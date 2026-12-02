@@ -1,0 +1,156 @@
+{
+  "provider": "deterministic",
+  "documents": 8,
+  "groups": {
+    "all": {
+      "correct_value": 28,
+      "correct_missing": 1,
+      "correct_ambiguous": 1,
+      "wrong": 2,
+      "total": 32,
+      "accuracy": 0.9375
+    },
+    "field/currency": {
+      "correct_value": 8,
+      "correct_missing": 0,
+      "correct_ambiguous": 0,
+      "wrong": 0,
+      "total": 8,
+      "accuracy": 1.0
+    },
+    "field/gross_total": {
+      "correct_value": 4,
+      "correct_missing": 1,
+      "correct_ambiguous": 1,
+      "wrong": 2,
+      "total": 8,
+      "accuracy": 0.75
+    },
+    "field/invoice_number": {
+      "correct_value": 8,
+      "correct_missing": 0,
+      "correct_ambiguous": 0,
+      "wrong": 0,
+      "total": 8,
+      "accuracy": 1.0
+    },
+    "field/po_number": {
+      "correct_value": 8,
+      "correct_missing": 0,
+      "correct_ambiguous": 0,
+      "wrong": 0,
+      "total": 8,
+      "accuracy": 1.0
+    },
+    "method/native": {
+      "correct_value": 21,
+      "correct_missing": 1,
+      "correct_ambiguous": 1,
+      "wrong": 1,
+      "total": 24,
+      "accuracy": 0.9583333333333334
+    },
+    "method/native/currency": {
+      "correct_value": 6,
+      "correct_missing": 0,
+      "correct_ambiguous": 0,
+      "wrong": 0,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "method/native/gross_total": {
+      "correct_value": 3,
+      "correct_missing": 1,
+      "correct_ambiguous": 1,
+      "wrong": 1,
+      "total": 6,
+      "accuracy": 0.8333333333333334
+    },
+    "method/native/invoice_number": {
+      "correct_value": 6,
+      "correct_missing": 0,
+      "correct_ambiguous": 0,
+      "wrong": 0,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "method/native/po_number": {
+      "correct_value": 6,
+      "correct_missing": 0,
+      "correct_ambiguous": 0,
+      "wrong": 0,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "method/ocr": {
+      "correct_value": 7,
+      "correct_missing": 0,
+      "correct_ambiguous": 0,
+      "wrong": 1,
+      "total": 8,
+      "accuracy": 0.875
+    },
+    "method/ocr/currency": {
+      "correct_value": 2,
+      "correct_missing": 0,
+      "correct_ambiguous": 0,
+      "wrong": 0,
+      "total": 2,
+      "accuracy": 1.0
+    },
+    "method/ocr/gross_total": {
+      "correct_value": 1,
+      "correct_missing": 0,
+      "correct_ambiguous": 0,
+      "wrong": 1,
+      "total": 2,
+      "accuracy": 0.5
+    },
+    "method/ocr/invoice_number": {
+      "correct_value": 2,
+      "correct_missing": 0,
+      "correct_ambiguous": 0,
+      "wrong": 0,
+      "total": 2,
+      "accuracy": 1.0
+    },
+    "method/ocr/po_number": {
+      "correct_value": 2,
+      "correct_missing": 0,
+      "correct_ambiguous": 0,
+      "wrong": 0,
+      "total": 2,
+      "accuracy": 1.0
+    },
+    "split/development": {
+      "correct_value": 22,
+      "correct_missing": 1,
+      "correct_ambiguous": 1,
+      "wrong": 0,
+      "total": 24,
+      "accuracy": 1.0
+    },
+    "split/holdout": {
+      "correct_value": 6,
+      "correct_missing": 0,
+      "correct_ambiguous": 0,
+      "wrong": 2,
+      "total": 8,
+      "accuracy": 0.75
+    }
+  },
+  "errors": [
+    {
+      "file": "INV-1054.pdf",
+      "field": "gross_total",
+      "expected": "51000.00",
+      "actual": "missing"
+    },
+    {
+      "file": "INV-1055.pdf",
+      "field": "gross_total",
+      "expected": "49000.00",
+      "actual": "missing"
+    }
+  ]
+}

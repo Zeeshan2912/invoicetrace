@@ -1,0 +1,43 @@
+name: invoicetrace
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: trace
+      POSTGRES_PASSWORD: ${TRACE_DB_PASSWORD:-local-demo-only}
+      POSTGRES_DB: trace
+    volumes: [ledger:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","trace"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    image: invoicetrace-local
+    environment:
+      TRACE_DB: postgresql+psycopg://trace:${TRACE_DB_PASSWORD:-local-demo-only}@postgres/trace
+      TRACE_TOLERANCE: ${TRACE_TOLERANCE:-0.00}
+      TRACE_EXTRACTOR: ${TRACE_EXTRACTOR:-deterministic}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+    ports: ["127.0.0.1:${TRACE_API_PORT:-8011}:8000"]
+    volumes: [checkpoints:/app/.data]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  desk:
+    image: invoicetrace-local
+    pull_policy: never
+    command: ["python","-m","streamlit","run","desk.py","--server.address=0.0.0.0","--server.headless=true"]
+    ports: ["127.0.0.1:${TRACE_UI_PORT:-8511}:8501"]
+    environment: {TRACE_API: "http://api:8000"}
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  ledger: {}
+  checkpoints: {}

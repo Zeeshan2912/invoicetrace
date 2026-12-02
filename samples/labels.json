@@ -1,0 +1,98 @@
+[
+  {
+    "file": "INV-1048.pdf",
+    "layout": 1,
+    "split": "development",
+    "method": "native",
+    "fields": {
+      "invoice_number": "INV-1048",
+      "po_number": "PO-2026-0042",
+      "currency": "INR",
+      "gross_total": "52000.00"
+    }
+  },
+  {
+    "file": "INV-1049.pdf",
+    "layout": 2,
+    "split": "development",
+    "method": "native",
+    "fields": {
+      "invoice_number": "INV-1049",
+      "po_number": "PO-2026-0042",
+      "currency": "INR",
+      "gross_total": "50000.00"
+    }
+  },
+  {
+    "file": "INV-1050.pdf",
+    "layout": 3,
+    "split": "development",
+    "method": "ocr",
+    "fields": {
+      "invoice_number": "INV-1050",
+      "po_number": "PO-2026-0042",
+      "currency": "INR",
+      "gross_total": "50000.00"
+    }
+  },
+  {
+    "file": "INV-1051.pdf",
+    "layout": 1,
+    "split": "development",
+    "method": "native",
+    "fields": {
+      "invoice_number": "INV-1051",
+      "po_number": "PO-2026-0042",
+      "currency": "INR",
+      "gross_total": "missing"
+    }
+  },
+  {
+    "file": "INV-1052.pdf",
+    "layout": 2,
+    "split": "development",
+    "method": "native",
+    "fields": {
+      "invoice_number": "INV-1052",
+      "po_number": "PO-2026-0042",
+      "currency": "INR",
+      "gross_total": "ambiguous"
+    }
+  },
+  {
+    "file": "INV-1053.pdf",
+    "layout": 3,
+    "split": "development",
+    "method": "native",
+    "fields": {
+      "invoice_number": "INV-1053",
+      "po_number": "PO-2026-0042",
+      "currency": "INR",
+      "gross_total": "125000.00"
+    }
+  },
+  {
+    "file": "INV-1054.pdf",
+    "layout": 4,
+    "split": "holdout",
+    "method": "native",
+    "fields": {
+      "invoice_number": "INV-1054",
+      "po_number": "PO-2026-0042",
+      "currency": "INR",
+      "gross_total": "51000.00"
+    }
+  },
+  {
+    "file": "INV-1055.pdf",
+    "layout": 4,
+    "split": "holdout",
+    "method": "ocr",
+    "fields": {
+      "invoice_number": "INV-1055",
+      "po_number": "PO-2026-0042",
+      "currency": "INR",
+      "gross_total": "49000.00"
+    }
+  }
+]
